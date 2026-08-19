@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Candidaturas Negras 2026</title>
+<style>
+  :root {
+    /* Paleta de Cores Estendida (Afro-Terrosa) */
+    --bg-dark: #0D0A08;          /* Fundo principal bem escuro */
+    --bg-card: #1A1411;          /* Fundo dos cards */
+    --bg-card-hover: #231C18;    /* Hover dos cards */
+    --border-color: #332822;     /* Linhas sutis */
+    
+    --gold-primary: #D4AF37;     /* Dourado principal */
+    --gold-muted: #B89947;       /* Dourado para textos secundários */
+    --gold-bright: #F9E076;      /* Dourado para destaque no hover/foco */
+    
+    --terracota: #A84C32;        /* Tom de barro/argila para detalhes */
+    --terracota-dark: #662E1E;   /* Terracota escuro */
+    
+    --text-main: #F2E8DC;        /* Branco off-white (areia) para leitura confortável */
+    --text-dim: #A69B8F;         /* Texto secundário */
+    
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    
+    --font-heading: 'Georgia', 'Times New Roman', serif;
+    --font-body: 'IBM Plex Sans', -apple-system, Segoe UI, sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  * { box-sizing: border-box; }
+  
+  html, body { 
+    margin: 0; 
+    padding: 0; 
+    background-color: var(--bg-dark); 
+    color: var(--text-main); 
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 { 
+    font-family: var(--font-heading); 
+    font-weight: 600; 
+    margin: 0; 
+  }
+
+  a { color: var(--gold-primary); text-decoration: none; transition: color 0.2s; }
+  a:hover { color: var(--gold-bright); text-decoration: underline; }
+
+  /* ---------- CABEÇALHO / HERO ---------- */
+  .hero {
+    padding: 80px 32px 60px;
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, rgba(168,76,50,0.05) 0%, transparent 100%);
+  }
+  
+  /* Textura de fundo sutil para dar um toque "terroso" */
+  .hero::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4af37' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+    opacity: 0.6;
+  }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold-primary);
+    border: 1px solid rgba(212,175,55,0.3);
+    padding: 6px 14px; 
+    border-radius: 999px;
+    margin-bottom: 24px;
+    background: rgba(26,20,17,0.5);
+  }
+  .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--terracota); }
+  
+  .hero h1 {
+    font-size: clamp(36px, 6vw, 64px);
+    line-height: 1.1;
+    max-width: 900px;
+    color: var(--text-main);
+    position: relative;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 em { 
+    font-style: italic; 
+    color: var(--gold-primary); 
+    font-weight: 400;
+  }
+  
+  .hero p.sub {
+    margin-top: 24px; 
+    max-width: 700px; 
+    color: var(--text-dim);
+    font-size: 18px; 
+    line-height: 1.6; 
+    position: relative;
+  }
+
+  .hero-stats {
+    display: flex; gap: 48px; margin-top: 48px; flex-wrap: wrap; position: relative;
+    border-top: 1px dashed rgba(255,255,255,0.05);
+    padding-top: 32px;
+  }
+  .stat .n { font-family: var(--font-heading); font-size: 42px; color: var(--gold-primary); line-height: 1; }
+  .stat .l { font-size: 13px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 8px; font-family: var(--font-mono); }
+
+  /* ---------- SOBRE O PROJETO ---------- */
+  .about-section {
+    max-width: 1180px;
+    margin: 40px auto 0;
+    padding: 0 32px;
+  }
+  .about-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--terracota);
+    padding: 24px;
+    border-radius: var(--radius-md);
+    color: var(--text-dim);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .about-box strong { color: var(--text-main); }
+
+  /* ---------- CONTROLES / FILTROS ---------- */
+  .controls-wrap {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(13,10,8,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    margin-top: 32px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  }
+  
+  .controls {
+    max-width: 1180px; margin: 0 auto; padding: 20px 32px;
+    display: flex; gap: 16px; flex-wrap: wrap; align-items: center;
+  }
+  
+  .search-box { flex: 1 1 280px; position: relative; }
+  .search-box input {
+    width: 100%; background: var(--bg-card); border: 1px solid var(--border-color);
+    color: var(--text-main); padding: 12px 16px 12px 40px; border-radius: var(--radius-sm);
+    font-size: 15px; font-family: inherit;
+    transition: all 0.2s;
+  }
+  .search-box input:focus { outline: none; border-color: var(--gold-primary); box-shadow: 0 0 0 1px rgba(212,175,55,0.2); }
+  .search-box::before {
+    content: "⌕"; position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+    color: var(--text-dim); font-size: 18px;
+  }
+  
+  select {
+    background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color);
+    padding: 12px 16px; border-radius: var(--radius-sm); font-size: 14px; font-family: inherit;
+    cursor: pointer; transition: border-color 0.2s;
+  }
+  select:focus { outline: none; border-color: var(--gold-primary); }
+
+  .tabs {
+    max-width: 1180px; margin: 0 auto; padding: 0 32px 16px;
+    display: flex; gap: 10px; flex-wrap: wrap;
+  }
+  .tab {
+    font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.02em;
+    padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border-color);
+    background: transparent; color: var(--text-dim); cursor: pointer;
+    transition: all .2s ease;
+  }
+  .tab:hover { border-color: var(--gold-muted); color: var(--text-main); }
+  .tab.active { background: var(--gold-primary); border-color: var(--gold-primary); color: #000; font-weight: 600; }
+
+  /* ---------- GRID DE RESULTADOS ---------- */
+  main { max-width: 1180px; margin: 0 auto; padding: 40px 32px; min-height: 60vh; }
+  
+  .result-count { 
+    color: var(--text-dim); font-size: 14px; margin-bottom: 24px; 
+    font-family: var(--font-mono); 
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+  }
+  
+  .card {
+    background: var(--bg-card); 
+    border: 1px solid var(--border-color); 
+    border-radius: var(--radius-md);
+    padding: 24px; 
+    display: flex; gap: 16px; 
+    border-top: 3px solid var(--border-color);
+    transition: all .2s ease;
+    position: relative;
+  }
+  
+  /* Detalhe visual na borda superior do card baseado no cargo (visual Afro-contemporâneo) */
+  .card.cargo-estadual { border-top-color: var(--terracota); }
+  .card.cargo-federal { border-top-color: var(--gold-primary); }
+  
+  .card:hover { 
+    border-color: var(--gold-muted); 
+    transform: translateY(-4px); 
+    box-shadow: 0 12px 24px rgba(0,0,0,0.4);
+    background: var(--bg-card-hover);
+  }
+  
+  .avatar {
+    flex-shrink: 0; width: 64px; height: 64px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--bg-dark); border: 2px solid var(--gold-muted);
+    font-family: var(--font-heading); font-size: 20px; color: var(--gold-primary);
+    overflow: hidden;
+  }
+  
+  .card-body { flex: 1; min-width: 0; }
+  .card-body h3 { font-size: 18px; color: var(--text-main); margin-bottom: 4px; line-height: 1.3;}
+  
+  .cargo-badge {
+    display: inline-block;
+    font-size: 11px; color: var(--gold-bright); font-family: var(--font-mono);
+    background: rgba(212,175,55,0.1);
+    padding: 2px 6px; border-radius: 4px; margin-bottom: 12px;
+  }
+  
+  .numero { font-family: var(--font-mono); font-size: 14px; font-weight: bold; margin-bottom: 12px; color: var(--text-main); }
+  
+  .meta-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-size: 11px; padding: 4px 10px; border-radius: 999px;
+    background: var(--bg-dark); color: var(--text-dim); border: 1px solid var(--border-color);
+  }
+
+  /* Estados Vazios / Loading */
+  .empty { text-align: center; padding: 100px 20px; color: var(--text-dim); background: var(--bg-card); border-radius: var(--radius-md); border: 1px dashed var(--border-color);}
+  .empty h3 { color: var(--text-main); margin-bottom: 12px; font-size: 20px; }
+  .loading { text-align: center; padding: 100px 20px; color: var(--gold-primary); font-family: var(--font-mono); font-size: 14px; }
+
+  /* ---------- PAGINAÇÃO ---------- */
+  .pagination {
+    display: flex; align-items: center; justify-content: center; gap: 16px;
+    margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--border-color);
+  }
+  .pagination button {
+    background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main);
+    padding: 10px 20px; border-radius: var(--radius-sm); cursor: pointer; font-family: inherit; font-size: 14px;
+    transition: all 0.2s;
+  }
+  .pagination button:hover:not(:disabled) { border-color: var(--gold-primary); color: var(--gold-bright); }
+  .pagination button:disabled { opacity: 0.3; cursor: not-allowed; }
+  .pagination .page-info { font-family: var(--font-mono); font-size: 13px; color: var(--text-dim); }
+
+  /* ---------- RODAPÉ ---------- */
+  footer {
+    border-top: 1px solid var(--border-color); padding: 40px 32px; max-width: 1180px; margin: 0 auto;
+    color: var(--text-dim); font-size: 13px; line-height: 1.8; text-align: center;
+  }
+  footer code { background: var(--bg-card); padding: 2px 6px; border-radius: 4px; font-family: var(--font-mono); color: var(--terracota); }
+
+  @media (max-width: 768px) {
+    .hero { padding: 48px 24px 40px; }
+    .hero h1 { font-size: 32px; }
+    .hero-stats { gap: 24px; }
+    .controls { padding: 16px 24px; flex-direction: column; align-items: stretch; }
+    .search-box { flex: none; }
+    .tabs { padding: 0 24px 16px; }
+    main { padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <span class="eyebrow"><span class="dot"></span>Eleições 2026</span>
+  <h1>Candidaturas <em>negras</em>,<br>lado a lado no mapa do país.</h1>
+  <p class="sub">Um diretório cívico independente para dar visibilidade a candidatos e candidatas que se autodeclararam pretos ou pardos nas eleições de 2026.</p>
+  
+  <div class="hero-stats">
+    <div class="stat"><div class="n" id="statTotal">—</div><div class="l">Candidaturas</div></div>
+    <div class="stat"><div class="n" id="statEstados">—</div><div class="l">Estados</div></div>
+    <div class="stat"><div class="n" id="statPartidos">—</div><div class="l">Partidos</div></div>
+  </div>
+</div>
+
+<div class="about-section">
+  <div class="about-box">
+    <strong>Sobre o Projeto:</strong> Este site foi desenvolvido de forma voluntária e independente por um cidadão, com o objetivo de fortalecer a cidadania e a representatividade. Todas as informações listadas aqui baseiam-se estritamente na <strong>autodeclaração oficial dos candidatos</strong> (Cor/Raça) à Justiça Eleitoral. Os dados são públicos e podem ser verificados e baixados diretamente no <a href="https://dadosabertos.tse.jus.br/dataset/candidatos-2026" target="_blank" rel="noopener noreferrer">Portal de Dados Abertos do TSE</a>. Este espaço não possui viés ideológico partidário nem vínculo com campanhas. : O código-fonte, a filtragem estrutural dos dados (JSON) e a revisão textual desta página contaram com o auxílio de IA Generativa. Os dados eleitorais apresentados são inalterados e refletem fielmente a base oficial de Dados Abertos do TSE.
+  </div>
+</div>
+
+<div class="controls-wrap">
+  <div class="controls">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Buscar por nome, número ou ocupação...">
+    </div>
+    
+    <select id="estadoFilter" aria-label="Filtrar por Estado">
+      <option value="">Todos os Estados</option>
+    </select>
+    
+    <select id="partidoFilter" aria-label="Filtrar por Partido">
+      <option value="">Todos os Partidos</option>
+    </select>
+
+    <select id="generoFilter" aria-label="Filtrar por Gênero">
+      <option value="">Todos os Gêneros</option>
+      <option value="Feminino">Mulheres</option>
+      <option value="Masculino">Homens</option>
+    </select>
+
+    <select id="racaFilter" aria-label="Filtrar por Cor/Raça">
+      <option value="">Pretos e Pardos</option>
+      <option value="Preta">Apenas autodeclarados Pretos</option>
+      <option value="Parda">Apenas autodeclarados Pardos</option>
+    </select>
+  </div>
+  
+  <div class="tabs" id="cargoTabs"></div>
+</div>
+
+<main>
+  <div class="result-count">
+    <span id="resultCount">Buscando...</span>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="pagination" id="pagination"></div>
+</main>
+
+<footer>
+  <p>Fonte dos Dados: <a href="https://dadosabertos.tse.jus.br/dataset/candidatos-2026" target="_blank" rel="noopener noreferrer">Repositório Oficial do Tribunal Superior Eleitoral (TSE) - Eleições 2026</a>.<br>
+  Filtragem aplicada à base original: <code>DS_COR_RACA</code> = Preta ou Parda. Dados sensíveis (CPF, e-mail, etc.) não estão inclusos neste diretório.</p>
+</footer>
+
+<script>
+  // ================================================================
+  // DADOS DA APLICAÇÃO
+  // ================================================================
+  const PAGE_SIZE = 60;
+  const PHOTO_EXTS = ['jpg', 'jpeg', 'png'];
+
+  let CANDIDATOS = [];
+  let filteredCache = [];
+  let currentPage = 1;
+  let activeCargo = "";
+
+  // Elementos do DOM
+  const grid = document.getElementById('grid');
+  const resultCount = document.getElementById('resultCount');
+  const searchInput = document.getElementById('searchInput');
+  const estadoFilter = document.getElementById('estadoFilter');
+  const partidoFilter = document.getElementById('partidoFilter');
+  const generoFilter = document.getElementById('generoFilter');
+  const racaFilter = document.getElementById('racaFilter');
+  const cargoTabs = document.getElementById('cargoTabs');
+  const pagination = document.getElementById('pagination');
+
+  // Helpers para imagens
+  function initials(name){
+    const parts = name.trim().split(/\s+/);
+    return ((parts[0]?.[0]||'') + (parts[parts.length-1]?.[0]||'')).toUpperCase();
+  }
+
+  function photoTag(c){
+    if (!c.foto) return initials(c.nome);
+    const id = 'av_' + Math.random().toString(36).slice(2);
+    setTimeout(() => tryPhoto(id, c.foto, 0), 0);
+    return `<span id="${id}">${initials(c.nome)}</span>`;
+  }
+
+  function tryPhoto(spanId, foto, extIdx){
+    if (extIdx >= PHOTO_EXTS.length) return;
+    const img = new Image();
+    img.onload = () => {
+      const span = document.getElementById(spanId);
+      if (!span) return;
+      span.outerHTML = `<img src="fotos_candidatos/${foto}.${PHOTO_EXTS[extIdx]}" alt="Foto de ${foto}" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`;
+    };
+    img.onerror = () => tryPhoto(spanId, foto, extIdx + 1);
+    img.src = `fotos_candidatos/${foto}.${PHOTO_EXTS[extIdx]}`;
+  }
+
+  const CARGO_ORDER = ['Presidente','Vice-Presidente','Governador','Vice-Governador','Senador',
+    'Deputado Federal','Deputado Distrital','Deputado Estadual','1º Suplente','2º Suplente'];
+
+  // Inicializa Filtros Dinâmicos
+  function populateFilters(){
+    const estados = [...new Set(CANDIDATOS.map(c => c.estado))].filter(Boolean).sort();
+    const partidos = [...new Set(CANDIDATOS.map(c => c.partido))].filter(Boolean).sort();
+    const cargos = [...new Set(CANDIDATOS.map(c => c.cargo))]
+      .filter(Boolean)
+      .sort((a,b) => CARGO_ORDER.indexOf(a) - CARGO_ORDER.indexOf(b));
+
+    estados.forEach(uf => {
+      const o = document.createElement('option'); o.value = uf; o.textContent = uf;
+      estadoFilter.appendChild(o);
+    });
+    partidos.forEach(p => {
+      const o = document.createElement('option'); o.value = p; o.textContent = p;
+      partidoFilter.appendChild(o);
+    });
+
+    const allTab = document.createElement('button');
+    allTab.className = 'tab active'; allTab.textContent = 'Todos os cargos';
+    allTab.onclick = () => setCargo("", allTab);
+    cargoTabs.appendChild(allTab);
+
+    cargos.forEach(cargo => {
+      const b = document.createElement('button');
+      b.className = 'tab'; b.textContent = cargo;
+      b.onclick = () => setCargo(cargo, b);
+      cargoTabs.appendChild(b);
+    });
+
+    // Atualiza Painel Hero
+    document.getElementById('statEstados').textContent = estados.length;
+    document.getElementById('statPartidos').textContent = partidos.length;
+    document.getElementById('statTotal').textContent = CANDIDATOS.length.toLocaleString('pt-BR');
+  }
+
+  function setCargo(cargo, btn){
+    activeCargo = cargo;
+    [...cargoTabs.children].forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentPage = 1;
+    applyFilters();
+  }
+
+  // Motor de Busca e Filtro
+  function applyFilters(){
+    const q = searchInput.value.trim().toLowerCase();
+    const uf = estadoFilter.value;
+    const partido = partidoFilter.value;
+    const genero = generoFilter.value;
+    const raca = racaFilter.value;
+
+    filteredCache = CANDIDATOS.filter(c => {
+      if (activeCargo && c.cargo !== activeCargo) return false;
+      if (uf && c.estado !== uf) return false;
+      if (partido && c.partido !== partido) return false;
+      if (genero && c.genero !== genero) return false;
+      if (raca && c.corRaca !== raca) return false;
+      if (q) {
+          const searchStr = `${c.nome} ${c.numero} ${c.ocupacao || ''} ${c.partido}`.toLowerCase();
+          if (!searchStr.includes(q)) return false;
+      }
+      return true;
+    });
+    renderPage();
+  }
+
+  // Renderiza Cards e Paginação
+  function renderPage(){
+    const total = filteredCache.length;
+    const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    if (currentPage > totalPages) currentPage = totalPages;
+
+    resultCount.innerHTML = `<strong>${total.toLocaleString('pt-BR')}</strong> ${total === 1 ? 'candidatura encontrada' : 'candidaturas encontradas'}`;
+
+    grid.innerHTML = '';
+    if (total === 0){
+      grid.innerHTML = `
+        <div class="empty" style="grid-column:1/-1">
+          <h3>Nenhuma candidatura encontrada</h3>
+          <p>Tente remover alguns filtros ou alterar o termo de busca.</p>
+        </div>`;
+      pagination.innerHTML = '';
+      return;
+    }
+
+    const start = (currentPage - 1) * PAGE_SIZE;
+    const pageItems = filteredCache.slice(start, start + PAGE_SIZE);
+
+    const frag = document.createDocumentFragment();
+    pageItems.forEach(c => {
+      // Diferenciação visual da borda do card baseada no cargo
+      let cardClass = 'card';
+      if (/Estadual|Distrital/.test(c.cargo)) cardClass += ' cargo-estadual';
+      if (/Federal|Senador|Presidente/.test(c.cargo)) cardClass += ' cargo-federal';
+
+      const card = document.createElement('div');
+      card.className = cardClass;
+      
+      // Chips condicionais (só mostra se o dado existir)
+      const chips = [
+        `<span class="chip" title="Estado">${c.estado}</span>`,
+        `<span class="chip" title="Partido">${c.partido}</span>`,
+        c.genero ? `<span class="chip" title="Gênero">${c.genero}</span>` : '',
+        c.corRaca ? `<span class="chip" title="Cor/Raça Autodeclarada">${c.corRaca}</span>` : '',
+        (c.ocupacao && c.ocupacao !== 'Nan' && c.ocupacao !== 'Outros') ? `<span class="chip" title="Ocupação">${c.ocupacao}</span>` : ''
+      ].filter(Boolean).join('');
+
+      card.innerHTML = `
+        <div class="avatar">${photoTag(c)}</div>
+        <div class="card-body">
+          <div class="cargo-badge">${c.cargo}</div>
+          <h3>${c.nome}</h3>
+          <div class="numero">Nº ${c.numero}</div>
+          <div class="meta-row">
+            ${chips}
+          </div>
+        </div>`;
+      frag.appendChild(card);
+    });
+    grid.appendChild(frag);
+
+    // Paginação
+    pagination.innerHTML = '';
+    if (totalPages > 1){
+      const prev = document.createElement('button');
+      prev.textContent = '← Anterior';
+      prev.disabled = currentPage === 1;
+      prev.onclick = () => { currentPage--; renderPage(); window.scrollTo({top: grid.offsetTop - 120, behavior:'smooth'}); };
+
+      const info = document.createElement('span');
+      info.className = 'page-info';
+      info.textContent = `Página ${currentPage} de ${totalPages.toLocaleString('pt-BR')}`;
+
+      const next = document.createElement('button');
+      next.textContent = 'Próxima →';
+      next.disabled = currentPage === totalPages;
+      next.onclick = () => { currentPage++; renderPage(); window.scrollTo({top: grid.offsetTop - 120, behavior:'smooth'}); };
+
+      pagination.append(prev, info, next);
+    }
+  }
+
+  let debounceTimer;
+  function debouncedFilter(){
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(() => { currentPage = 1; applyFilters(); }, 200);
+  }
+
+  // Startup
+  async function init(){
+    grid.innerHTML = `<div class="loading" style="grid-column:1/-1">Carregando dados da base...</div>`;
+    try {
+      const res = await fetch('candidatos_data.json');
+      if (!res.ok) throw new Error('Falha no fetch');
+      CANDIDATOS = await res.json();
+    } catch (e) {
+      grid.innerHTML = `
+        <div class="empty" style="grid-column:1/-1">
+          <h3>Erro ao carregar os dados</h3>
+          <p>Certifique-se de que o arquivo <code>candidatos_data.json</code> está na mesma pasta deste HTML e que o servidor local está rodando.</p>
+        </div>`;
+      return;
+    }
+    populateFilters();
+    applyFilters();
+  }
+
+  // Listeners
+  searchInput.addEventListener('input', debouncedFilter);
+  estadoFilter.addEventListener('change', () => { currentPage = 1; applyFilters(); });
+  partidoFilter.addEventListener('change', () => { currentPage = 1; applyFilters(); });
+  generoFilter.addEventListener('change', () => { currentPage = 1; applyFilters(); });
+  racaFilter.addEventListener('change', () => { currentPage = 1; applyFilters(); });
+
+  init();
+</script>
+
+</body>
+</html>
